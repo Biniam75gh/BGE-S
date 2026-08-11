@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGE - ኢትዮጵያ (ባህር ዳር)</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f6f8;
+            color: #333;
+            padding-bottom: 70px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Top Header */
+        header {
+            background: #fff;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #0d5ca7;
+            font-weight: bold;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: #4caf50;
+            font-size: 24px;
+        }
+
+        .user-icon {
+            font-size: 28px;
+            color: #111;
+            cursor: pointer;
+        }
+
+        /* Search Bar */
+        .search-container { padding: 12px 16px; }
+        .search-box {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            position: relative;
+        }
+        .search-box i.search-icon { color: #0d5ca7; margin-right: 10px; font-size: 18px; }
+        .search-box input { border: none; outline: none; width: 100%; font-size: 15px; }
+        .clear-btn {
+            color: #888;
+            cursor: pointer;
+            font-size: 16px;
+            display: none;
+        }
+
+        /* Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 0 16px;
+            margin-bottom: 24px;
+        }
+
+        .category-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        .category-card:active { transform: scale(0.97); }
+        .category-card img { width: 45px; height: 45px; object-fit: contain; margin-bottom: 8px; }
+        .category-card span { font-size: 12px; font-weight: 600; }
+
+        .sell-btn-card {
+            background: #0066ff;
+            color: #fff;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 8px;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 102, 255, 0.25);
+            cursor: pointer;
+        }
+        .sell-btn-card i { font-size: 26px; margin-bottom: 6px; }
+        .sell-btn-card span { font-size: 11px; font-weight: bold; text-align: center; }
+
+        /* Section Header & Carousels */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 16px;
+            margin-bottom: 12px;
+        }
+
+        .section-title { font-size: 18px; font-weight: 800; }
+        .slider-arrows { display: flex; gap: 8px; }
+        .arrow-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .property-carousel {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 0 16px 16px 16px;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+        .property-carousel::-webkit-scrollbar { display: none; }
+
+        .property-card {
+            min-width: 260px;
+            width: 260px;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .card-image-wrapper { position: relative; width: 100%; height: 150px; }
+        .card-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .badge-promo {
+            position: absolute; top: 10px; left: 10px;
+            background: #ffd700; color: #111; font-size: 11px; font-weight: bold;
+            padding: 3px 8px; border-radius: 12px;
+        }
+        .badge-type {
+            position: absolute; top: 10px; right: 10px;
+            background: #29b6f6; color: #fff; font-size: 11px; font-weight: bold;
+            padding: 3px 10px; border-radius: 6px;
+        }
+        .badge-type.sale { background: #ff5252; }
+
+        .image-bottom-info {
+            position: absolute; bottom: 8px; left: 8px; right: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .time-tag, .views-tag {
+            background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 10px;
+            padding: 2px 6px; border-radius: 4px; display: flex; align-items: center; gap: 4px;
+        }
+
+        .property-info { padding: 12px; }
+        .property-meta-tags { display: flex; gap: 10px; font-size: 11px; color: #29b6f6; margin-bottom: 6px; }
+        .property-meta-tags .location { color: #777; }
+        .property-price { color: #2e7d32; font-weight: bold; font-size: 12px; margin-bottom: 3px; }
+        .property-title { font-size: 15px; font-weight: 800; color: #222; margin-top: 4px; }
+
+        /* Detail Page */
+        .detail-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+        }
+
+        .gallery-wrapper {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            background: #000;
+        }
+        .gallery-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        .gallery-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 36px; height: 36px; background: rgba(0, 0, 0, 0.6);
+            color: #fff; border: none; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 16px;
+        }
+        .gallery-nav.prev { left: 10px; }
+        .gallery-nav.next { right: 10px; }
+
+        .image-caption {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: rgba(0, 0, 0, 0.6); color: #fff;
+            padding: 8px 12px; font-size: 13px;
+        }
+
+        .thumbnails-container {
+            display: flex; justify-content: center; gap: 10px;
+            padding: 12px; background: #fff;
+        }
+        .thumb {
+            width: 65px; height: 55px; border-radius: 4px;
+            object-fit: cover; cursor: pointer; border: 2px solid transparent;
+        }
+        .thumb.active { border-color: #0066ff; }
+
+        .pills-container {
+            padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px; background: #fdfdfd;
+        }
+        .pill {
+            background: #f0f4f8; color: #333; padding: 6px 14px;
+            border-radius: 20px; font-size: 13px; font-weight: 600;
+        }
+
+        .phone-box {
+            margin: 12px 16px; padding: 12px 16px; border: 1px solid #e0e0e0;
+            border-radius: 12px; display: flex; justify-content: space-between;
+            align-items: center; background: #fff;
+        }
+        .phone-info { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: bold; color: #0d5ca7; }
+        .call-btn {
+            background: #2e7d32; color: #fff; text-decoration: none;
+            padding: 8px 18px; border-radius: 8px; font-weight: bold; font-size: 14px;
+        }
+
+        .details-section { padding: 16px; }
+        .details-title { text-align: center; font-size: 20px; font-weight: bold; margin-bottom: 16px; color: #222; }
+        .details-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            row-gap: 12px; column-gap: 10px; font-size: 14px;
+            border-top: 1px solid #eee; padding-top: 12px;
+        }
+        .detail-item { display: flex; flex-direction: column; }
+        .detail-label { color: #111; font-weight: bold; margin-bottom: 2px; }
+        .detail-value { color: #555; }
+
+        .description-container { padding: 16px; }
+        .description-header { display: flex; align-items: center; gap: 8px; color: #0d5ca7; font-weight: bold; font-size: 14px; margin-bottom: 8px; }
+        .description-box {
+            border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px;
+            min-height: 100px; background: #fff; font-size: 14px; color: #444; line-height: 1.5;
+        }
+
+        .back-btn-container { padding: 16px; }
+        .back-btn {
+            width: 100%; background: #0066ff; color: #fff; border: none;
+            padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: #fff; display: flex; justify-content: space-around;
+            padding: 8px 0; border-top: 1px solid #eee; z-index: 100;
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center;
+            color: #0d5ca7; text-decoration: none; font-size: 11px; gap: 3px;
+            cursor: pointer;
+        }
+        .nav-item i { font-size: 20px; }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5); display: none;
+            justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-card {
+            background: #fff; width: 90%; max-width: 400px;
+            border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            max-height: 85vh; overflow-y: auto;
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .modal-title { font-size: 18px; color: #111; font-weight: bold; }
+        .close-btn { font-size: 20px; color: #888; cursor: pointer; }
+        
+        .sub-category-list { display: flex; flex-direction: column; }
+        .sub-category-item {
+            padding: 14px 8px; color: #333; text-decoration: none; font-size: 15px;
+            border-bottom: 1px solid #f0f0f0; cursor: pointer; transition: background 0.2s;
+        }
+        .sub-category-item:last-child { border-bottom: none; }
+        .sub-category-item:hover { background-color: #f9f9f9; color: #0d5ca7; }
+
+        .modal-option {
+            display: flex; align-items: center; gap: 12px; padding: 12px 0;
+            color: #333; text-decoration: none; font-weight: 600; font-size: 15px;
+            border-bottom: 1px solid #f0f0f0; cursor: pointer;
+        }
+        .modal-option:last-child { border-bottom: none; }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 13px; margin-bottom: 5px; color: #666; font-weight: 600; }
+        
+        .standard-input, .standard-select, .standard-textarea { 
+            width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; outline: none; font-size: 14px; 
+        }
+        .standard-textarea { resize: vertical; min-height: 70px; }
+        .forgot-link { display: block; text-align: right; font-size: 12px; color: #0d5ca7; margin-top: 6px; cursor: pointer; font-weight: 600; }
+        .submit-btn { width: 100%; background: #0d5ca7; color: #fff; border: none; padding: 12px; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+
+        .file-upload-container {
+            border: 2px dashed #0d5ca7;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            background: #f0f7ff;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .file-upload-container:hover { background: #e1f0ff; }
+        .file-upload-container i { font-size: 28px; color: #0d5ca7; margin-bottom: 5px; }
+        .file-upload-container p { font-size: 13px; color: #444; font-weight: 600; }
+        .file-upload-container span { font-size: 11px; color: #777; }
+        .image-preview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+        .preview-thumb { width: 100%; height: 60px; object-fit: cover; border-radius: 6px; border: 1px solid #ddd; }
+        
+        .auth-msg { margin-top: 10px; font-size: 13px; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <!-- MAIN HOME PAGE -->
+    <div id="homePage">
+        <header>
+            <a href="#" class="logo" onclick="resetSearch(); showHome();"><i class="fa-solid fa-house-chimney"></i> BGE</a>
+            <i class="fa-solid fa-circle-user user-icon" onclick="openModal('accountModal')"></i>
+        </header>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="search" id="searchInput" placeholder="ምንድን ነው የሚፈልጉት?" oninput="filterCategories()">
+                <i class="fa-solid fa-xmark clear-btn" id="clearSearchBtn" onclick="resetSearch()"></i>
+            </div>
+        </div>
+
+        <div class="categories-grid" id="categoryGrid">
+            <div class="category-card" onclick="openModal('residentialModal')">
+                <img src="https://cdn-icons-png.flaticon.com/512/619/619153.png" alt="Residential">
+                <span data-i18n="cat_residential">የመኖሪያ ቤቶች</span>
+            </div>
+            
+            <a href="#" class="category-card" onclick="searchQuery('የንግድ ቤቶች'); return false;"><img src="https://cdn-icons-png.flaticon.com/512/1538/1538411.png" alt="Commercial"><span data-i18n="cat_commercial">የንግድ ቤቶች</span></a>
+            <a href="#" class="category-card" onclick="searchQuery('የእንግዳ ማረፊያ'); return false;"><img src="https://cdn-icons-png.flaticon.com/512/3009/3009489.png" alt="Guesthouse"><span data-i18n="cat_guesthouse">የእንግዳ ማረፊያ</span></a>
+            <a href="#" class="category-card" onclick="searchQuery('የቤት መስሪያ ቦታ'); return false;"><img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" alt="Land"><span data-i18n="cat_land">የቤት መስሪያ ቦታ</span></a>
+            <a href="#" class="category-card" onclick="searchQuery('የቤት አክሲዮን'); return false;"><img src="https://cdn-icons-png.flaticon.com/512/1019/1019709.png" alt="Shares"><span data-i18n="cat_shares">የቤት አክሲዮን</span></a>
+            <a href="#" class="category-card" onclick="searchQuery('የመኪና ሽያጭ'); return false;"><img src="https://cdn-icons-png.flaticon.com/512/3202/3202003.png" alt="Cars"><span data-i18n="cat_cars">የመኪና ሽያጭ</span></a>
+            <a href="#" class="category-card" onclick="searchQuery('የቤት እቃዎች'); return false;"><img src="https://cdn-icons-png.flaticon.com/512/2620/2620601.png" alt="Furniture"><span data-i18n="cat_furniture">የቤት እቃዎች</span></a>
+            <a href="#" class="category-card" onclick="searchQuery('የቤት አገልግሎት'); return false;"><img src="https://cdn-icons-png.flaticon.com/512/1066/1066371.png" alt="Services"><span data-i18n="cat_services">የቤት አገልግሎት</span></a>
+            
+            <div class="sell-btn-card" onclick="openModal('postAdModal')">
+                <i class="fa-regular fa-square-plus"></i>
+                <span data-i18n="cat_promote">ምርትና አገልግሎትን ያስተዋውቁ</span>
+            </div>
+        </div>
+
+        <!-- Section 1: Popular Properties -->
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="sec_popular">ታዋቂ ንብረቶች</h2>
+            <div class="slider-arrows">
+                <button class="arrow-btn" onclick="scrollCarousel('popularCarousel', -260)"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="arrow-btn" onclick="scrollCarousel('popularCarousel', 260)"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="property-carousel" id="popularCarousel">
+            <div class="property-card" onclick="openDetails('sofaSale')" data-tags="ሶፋ sofa የቤት እቃዎች furniture ሽያጭ sale L-shape">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500" alt="Sofa Set">
+                    <span class="badge-promo" data-i18n="badge_promo">ፕሮሞሽን</span>
+                    <span class="badge-type sale" data-i18n="badge_sale">ለሽያጭ</span>
+                    <div class="image-bottom-info">
+                        <span class="time-tag"><i class="fa-regular fa-clock"></i> <span data-i18n="time_now">አሁን</span></span>
+                        <span class="views-tag"><i class="fa-solid fa-eye"></i> 450</span>
+                    </div>
+                </div>
+                <div class="property-info">
+                    <div class="property-meta-tags">
+                        <span><i class="fa-solid fa-couch"></i> <span data-i18n="cat_furniture">የቤት እቃዎች</span></span>
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> <span data-i18n="p8_loc">ባሕር ዳር, ቀበሌ_11</span></span>
+                    </div>
+                    <div class="property-price" data-i18n="p8_p1">ዋጋ: 45,000 ብር</div>
+                    <div class="property-title">ዘመናዊ የሳሎን L-Shape ሶፋ</div>
+                </div>
+            </div>
+
+            <div class="property-card" onclick="openDetails('guesthouse')" data-tags="የእንግዳ ማረፊያ guesthouse ኪራይ rent">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=500" alt="Guesthouse">
+                    <span class="badge-promo" data-i18n="badge_promo">ፕሮሞሽን</span>
+                    <span class="badge-type" data-i18n="badge_rent">ለኪራይ</span>
+                    <div class="image-bottom-info">
+                        <span class="time-tag"><i class="fa-regular fa-clock"></i> <span data-i18n="time_now">አሁን</span></span>
+                        <span class="views-tag"><i class="fa-solid fa-eye"></i> 304</span>
+                    </div>
+                </div>
+                <div class="property-info">
+                    <div class="property-meta-tags">
+                        <span><i class="fa-solid fa-building-user"></i> <span data-i18n="p1_cat">የእንግዳ ማረፊያ</span></span>
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> <span data-i18n="p1_loc">ባሕር ዳር, ቀበሌ_15</span></span>
+                    </div>
+                    <div class="property-price" data-i18n="p1_p1">1 አልጋ ከመታጠቢያ ጋር ዋጋ: 1,500 ብር/ቀን</div>
+                    <div class="property-price" data-i18n="p1_p2">2 አልጋዎች ከመታጠቢያ ጋር ዋጋ: 2,000 ብር/ቀን</div>
+                    <div class="property-title">Luxury guesthouse</div>
+                </div>
+            </div>
+
+            <div class="property-card" onclick="openDetails('hotel')" data-tags="ሆቴል hotel የእንግዳ ማረፊያ guesthouse ኪራይ rent">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=500" alt="Hotel">
+                    <span class="badge-promo" data-i18n="badge_promo">ፕሮሞሽን</span>
+                    <span class="badge-type" data-i18n="badge_rent">ለኪራይ</span>
+                    <div class="image-bottom-info">
+                        <span class="time-tag"><i class="fa-regular fa-clock"></i> <span data-i18n="time_now">አሁን</span></span>
+                        <span class="views-tag"><i class="fa-solid fa-eye"></i> 410</span>
+                    </div>
+                </div>
+                <div class="property-info">
+                    <div class="property-meta-tags">
+                        <span><i class="fa-solid fa-hotel"></i> <span data-i18n="p2_cat">አልዋቅ ሆቴል</span></span>
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> <span data-i18n="bd_city">ባሕር ዳር</span></span>
+                    </div>
+                    <div class="property-price" data-i18n="p2_p1">1 አልጋ ከመታጠቢያ ጋር ዋጋ: 1,400 ብር/ቀን</div>
+                    <div class="property-price" data-i18n="p2_p2">2 አልጋዎች ከመታጠቢያ ጋር ዋጋ: 3,833 ብር/ቀን</div>
+                    <div class="property-title">Alwak Hotel & guesthouse</div>
+                </div>
+            </div>
+
+            <div class="property-card" onclick="openDetails('carSale')" data-tags="መኪና ሽያጭ car sale">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=500" alt="Car">
+                    <span class="badge-promo" data-i18n="badge_promo">ፕሮሞሽን</span>
+                    <span class="badge-type sale" data-i18n="badge_sale">ለሽያጭ</span>
+                    <div class="image-bottom-info">
+                        <span class="time-tag"><i class="fa-regular fa-clock"></i> <span data-i18n="time_3h">3 ሰአት በፊት</span></span>
+                        <span class="views-tag"><i class="fa-solid fa-eye"></i> 520</span>
+                    </div>
+                </div>
+                <div class="property-info">
+                    <div class="property-meta-tags">
+                        <span><i class="fa-solid fa-car"></i> <span data-i18n="cat_cars">የመኪና ሽያጭ</span></span>
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> <span data-i18n="bd_city">ባሕር ዳር</span></span>
+                    </div>
+                    <div class="property-price" data-i18n="p3_p1">ዋጋ: 3,200,000 ብር</div>
+                    <div class="property-title">Toyota Suzuki Dzire (2022)</div>
+                </div>
+            </div>
+
+            <div class="property-card" onclick="openDetails('laundryService')" data-tags="ላውንደሪ laundry የቤት አገልግሎት service">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=500" alt="Laundry Service">
+                    <span class="badge-promo" data-i18n="badge_promo">ፕሮሞሽን</span>
+                    <span class="badge-type" data-i18n="badge_service">አገልግሎት</span>
+                    <div class="image-bottom-info">
+                        <span class="time-tag"><i class="fa-regular fa-clock"></i> <span data-i18n="time_1h">1 ሰአት በፊት</span></span>
+                        <span class="views-tag"><i class="fa-solid fa-eye"></i> 380</span>
+                    </div>
+                </div>
+                <div class="property-info">
+                    <div class="property-meta-tags">
+                        <span><i class="fa-solid fa-shirt"></i> <span data-i18n="cat_services">የቤት አገልግሎት</span></span>
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> <span data-i18n="p4_loc">ባሕር ዳር, ቀበሌ_11</span></span>
+                    </div>
+                    <div class="property-price" data-i18n="p4_p1">ፈጣን የልብስ ማጠብና የተኮስ አገልግሎት</div>
+                    <div class="property-title" data-i18n="p4_title">ታደሰ ዘመናዊ ላውንደሪ</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Recent Properties -->
+        <div class="section-header" style="margin-top: 15px;">
+            <h2 class="section-title" data-i18n="sec_recent">የቅርብ ጊዜ ንብረቶች</h2>
+            <div class="slider-arrows">
+                <button class="arrow-btn" onclick="scrollCarousel('recentCarousel', -260)"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="arrow-btn" onclick="scrollCarousel('recentCarousel', 260)"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <div class="property-carousel" id="recentCarousel">
+            <div class="property-card" onclick="openDetails('sofaSale')" data-tags="ሶፋ sofa የቤት እቃዎች furniture ሽያጭ sale L-shape">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500" alt="Sofa Set">
+                    <span class="badge-type sale" data-i18n="badge_sale">ለሽያጭ</span>
+                    <div class="image-bottom-info">
+                        <span class="time-tag"><i class="fa-regular fa-clock"></i> <span data-i18n="time_now">አሁን</span></span>
+                        <span class="views-tag"><i class="fa-solid fa-eye"></i> 450</span>
+                    </div>
+                </div>
+                <div class="property-info">
+                    <div class="property-meta-tags">
+                        <span><i class="fa-solid fa-couch"></i> <span data-i18n="cat_furniture">የቤት እቃዎች</span></span>
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> <span data-i18n="p8_loc">ባሕር ዳር, ቀበሌ_11</span></span>
+                    </div>
+                    <div class="property-price" data-i18n="p8_p1">ዋጋ: 45,000 ብር</div>
+                    <div class="property-title">ዘመናዊ የሳሎን L-Shape ሶፋ</div>
+                </div>
+            </div>
+
+            <div class="property-card" onclick="openDetails('villaSale')" data-tags="የመኖሪያ ቤቶች ቤት ቪላ ሽያጭ house sale villa">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500" alt="Villa">
+                    <span class="badge-type sale" data-i18n="badge_sale">ለሽያጭ</span>
+                    <div class="image-bottom-info">
+                        <span class="time-tag"><i class="fa-regular fa-clock"></i> <span data-i18n="time_2h">2 ሰአት በፊት</span></span>
+                        <span class="views-tag"><i class="fa-solid fa-eye"></i> 189</span>
+                    </div>
+                </div>
+                <div class="property-info">
+                    <div class="property-meta-tags">
+                        <span><i class="fa-solid fa-house"></i> <span data-i18n="cat_residential">መኖሪያ ቤት</span></span>
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> <span data-i18n="p5_loc">ባሕር ዳር, ቀበሌ_04</span></span>
+                    </div>
+                    <div class="property-price">18,500,000 ብር</div>
+                    <div class="property-title" data-i18n="p5_title">ዘመናዊ የቅንጦት ቪላ</div>
+                </div>
+            </div>
+
+            <div class="property-card" onclick="openDetails('tvSale')" data-tags="ቴሌቪዥን tv የቤት እቃዎች electronics furniture ሽያጭ sale">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=500" alt="Smart TV">
+                    <span class="badge-type sale" data-i18n="badge_sale">ለሽያጭ</span>
+                    <div class="image-bottom-info">
+                        <span class="time-tag"><i class="fa-regular fa-clock"></i> <span data-i18n="time_5h">5 ሰአት በፊት</span></span>
+                        <span class="views-tag"><i class="fa-solid fa-eye"></i> 230</span>
+                    </div>
+                </div>
+                <div class="property-info">
+                    <div class="property-meta-tags">
+                        <span><i class="fa-solid fa-tv"></i> <span data-i18n="cat_furniture">የቤት እቃዎች</span></span>
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> <span data-i18n="bd_city">ባሕር ዳር</span></span>
+                    </div>
+                    <div class="property-price" data-i18n="p6_p1">ዋጋ: 65,000 ብር</div>
+                    <div class="property-title">Samsung 55" Smart 4K TV</div>
+                </div>
+            </div>
+
+            <div class="property-card" onclick="openDetails('fridgeSale')" data-tags="ፍሪጅ fridge የቤት እቃዎች electronics furniture ሽያጭ sale">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=500" alt="Polystar Refrigerator">
+                    <span class="badge-type sale" data-i18n="badge_sale">ለሽያጭ</span>
+                    <div class="image-bottom-info">
+                        <span class="time-tag"><i class="fa-regular fa-clock"></i> <span data-i18n="time_4h">4 ሰአት በፊት</span></span>
+                        <span class="views-tag"><i class="fa-solid fa-eye"></i> 310</span>
+                    </div>
+                </div>
+                <div class="property-info">
+                    <div class="property-meta-tags">
+                        <span><i class="fa-solid fa-kitchen-set"></i> <span data-i18n="cat_furniture">የቤት እቃዎች</span></span>
+                        <span class="location"><i class="fa-solid fa-location-dot"></i> <span data-i18n="p7_loc">ባሕር ዳር, አየርጤና ቀበሌ 11</span></span>
+                    </div>
+                    <div class="property-price" data-i18n="p7_p1">ዋጋ: 85,000 ብር</div>
+                    <div class="property-title">Polystar Double Door Refrigerator</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROPERTY DETAILS PAGE -->
+    <div id="detailsPage" class="detail-container hidden">
+        <div class="gallery-wrapper">
+            <button class="gallery-nav prev" onclick="changeImage(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+            <img id="mainImage" src="" alt="Property Image">
+            <button class="gallery-nav next" onclick="changeImage(1)"><i class="fa-solid fa-chevron-right"></i></button>
+            <div class="image-caption" id="imageCaption">image 1: info</div>
+        </div>
+
+        <div class="thumbnails-container" id="thumbnailsBox"></div>
+        <div class="pills-container" id="pillsBox"></div>
+
+        <div class="phone-box">
+            <div class="phone-info">
+                <i class="fa-solid fa-phone"></i>
+                <span data-i18n="phone_lbl">ስልክ</span>
+                <span id="phoneNum">0948379114</span>
+            </div>
+            <a href="#" id="callLink" class="call-btn" data-i18n="call_btn">ደውል</a>
+        </div>
+
+        <div class="details-section">
+            <div class="details-title" data-i18n="details_title">ዝርዝሩን ይመልከቱ</div>
+            <div class="details-grid" id="detailsGrid"></div>
+        </div>
+
+        <div class="description-container">
+            <div class="description-header">
+                <i class="fa-solid fa-file-lines"></i> DESCRIPTION
+            </div>
+            <div class="description-box" id="descriptionBox"></div>
+        </div>
+
+        <div class="back-btn-container">
+            <button class="back-btn" onclick="showHome()">
+                <i class="fa-solid fa-arrow-left"></i> <span data-i18n="back_btn">ወደ ዋናው ገፅ ተመለስ</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <div class="bottom-nav">
+        <a href="#" class="nav-item" onclick="resetSearch(); showHome();">
+            <i class="fa-solid fa-house"></i>
+            <span data-i18n="nav_home">መጀመሪያ ገጽ</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fa-regular fa-envelope"></i>
+            <span data-i18n="nav_contact">ያግኙን</span>
+        </a>
+        <a href="#" class="nav-item" onclick="toggleLanguage()">
+            <i class="fa-solid fa-globe"></i>
+            <span id="langLabel">English</span>
+        </a>
+    </div>
+
+    <!-- MODAL: የመኖሪያ ቤቶች ንኡስ ምደባ -->
+    <div class="modal-overlay" id="residentialModal" onclick="closeModal('residentialModal')">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title" data-i18n="res_modal_title">የመኖሪያ ቤቶች</div>
+                <i class="fa-solid fa-xmark close-btn" onclick="closeModal('residentialModal')"></i>
+            </div>
+            <div class="sub-category-list">
+                <div class="sub-category-item" onclick="searchQuery('ለሽያጭ የቀረበ ቤት'); closeModal('residentialModal');" data-i18n="res_sub_1">ለሽያጭ የቀረበ ቤት</div>
+                <div class="sub-category-item" onclick="searchQuery('ለኪራይ የቀረበ ቤት'); closeModal('residentialModal');" data-i18n="res_sub_2">ለኪራይ የቀረበ ቤት</div>
+                <div class="sub-category-item" onclick="searchQuery('ለሽያጭ የቀረበ አፓርትመንት'); closeModal('residentialModal');" data-i18n="res_sub_3">ለሽያጭ የቀረበ አፓርትመንት</div>
+                <div class="sub-category-item" onclick="searchQuery('ለኪራይ የቀረበ አፓርትመንት'); closeModal('residentialModal');" data-i18n="res_sub_4">ለኪራይ የቀረበ አፓርትመንት</div>
+                <div class="sub-category-item" onclick="searchQuery('ለሽያጭ የቀረበ ኮንዶሚኒየም'); closeModal('residentialModal');" data-i18n="res_sub_5">ለሽያጭ የቀረበ ኮንዶሚኒየም</div>
+                <div class="sub-category-item" onclick="searchQuery('ለኪራይ የቀረበ ኮንዶሚኒየም'); closeModal('residentialModal');" data-i18n="res_sub_6">ለኪራይ የቀረበ ኮንዶሚኒየም</div>
+                <div class="sub-category-item" onclick="searchQuery('ለኪራይ የቀረበ ደርፎ'); closeModal('residentialModal');" data-i18n="res_sub_7">ለኪራይ የቀረበ ደርፎ</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Post Ad -->
+    <div class="modal-overlay" id="postAdModal" onclick="closeModal('postAdModal')">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title">ምርትና አገልግሎት ያስተዋውቁ</div>
+                <i class="fa-solid fa-xmark close-btn" onclick="closeModal('postAdModal')"></i>
+            </div>
+            <form onsubmit="handleAdPost(event)">
+                <div class="form-group">
+                    <label>የምርት/አገልግሎት ርዕስ</label>
+                    <input type="text" id="postTitle" class="standard-input" placeholder="ምሳሌ: Toyota Yaris (2020)" required>
+                </div>
+                <div class="form-group">
+                    <label>ምደባ (Category)</label>
+                    <select id="postCategory" class="standard-select" required>
+                        <option value="የመኖሪያ ቤቶች">የመኖሪያ ቤቶች</option>
+                        <option value="የንግድ ቤቶች">የንግድ ቤቶች</option>
+                        <option value="የእንግዳ ማረፊያ">የእንግዳ ማረፊያ</option>
+                        <option value="የመኪና ሽያጭ">የመኪና ሽያጭ</option>
+                        <option value="የቤት እቃዎች">የቤት እቃዎች</option>
+                        <option value="የቤት አገልግሎት">የቤት አገልግሎት</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ዓይነት</label>
+                    <select id="postType" class="standard-select" required>
+                        <option value="ለሽያጭ">ለሽያጭ</option>
+                        <option value="ለኪራይ">ለኪራይ</option>
+                        <option value="አገልግሎት">አገልግሎት</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ዋጋ (በብር)</label>
+                    <input type="text" id="postPrice" class="standard-input" placeholder="ምሳሌ: 150,000" required>
+                </div>
+                <div class="form-group">
+                    <label>አድራሻ / ቦታ</label>
+                    <input type="text" id="postLocation" class="standard-input" placeholder="ምሳሌ: ባሕር ዳር, ቀበሌ 11" required>
+                </div>
+                <div class="form-group">
+                    <label>የስልክ ቁጥር</label>
+                    <input type="tel" id="postPhone" class="standard-input" placeholder="0911234567" required>
+                </div>
+
+                <div class="form-group">
+                    <label>የምስል ፎቶዎች (እስከ 4 ፎቶ ይምረጡ)</label>
+                    <div class="file-upload-container" onclick="document.getElementById('postImages').click()">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p>ፎቶዎችን እዚህ ይጫኑ</p>
+                        <span>(እስከ 4 ፎቶዎች መምረጥ ይችላሉ)</span>
+                    </div>
+                    <input type="file" id="postImages" accept="image/*" multiple onchange="previewSelectedImages(event)" style="display: none;">
+                    <div class="image-preview-grid" id="imagePreviewGrid"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>ዝርዝር መግለጫ (Description)</label>
+                    <textarea id="postDescription" class="standard-textarea" placeholder="ስለ ምርቱ ወይም አገልግሎቱ ማብራሪያ ያስገቡ..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">አሁኑኑ ፖስት አድርግ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Account Modal -->
+    <div class="modal-overlay" id="accountModal" onclick="closeModal('accountModal')">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title" data-i18n="m_acc_opt">Account Options</div>
+                <i class="fa-solid fa-xmark close-btn" onclick="closeModal('accountModal')"></i>
+            </div>
+            <div class="modal-option" onclick="switchModal('accountModal', 'loginModal')">
+                <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="m_login">ይግቡ</span>
+            </div>
+            <div class="modal-option" onclick="switchModal('accountModal', 'registerModal')">
+                <i class="fa-solid fa-user-plus"></i> <span data-i18n="m_register">ይመዝገቡ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Login Modal -->
+    <div class="modal-overlay" id="loginModal" onclick="closeModal('loginModal')">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title" data-i18n="m_login">ይግቡ</div>
+                <i class="fa-solid fa-xmark close-btn" onclick="closeModal('loginModal')"></i>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>ኢሜይል (Email)</label>
+                    <input type="email" id="loginEmail" class="standard-input" placeholder="ኢሜይል ያስገቡ" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="lbl_pass">የይለፍ ቃል (Password)</label>
+                    <input type="password" id="loginPassword" class="standard-input" placeholder="ይለፍ ቃል ያስገቡ" required>
+                    <span class="forgot-link" onclick="switchModal('loginModal', 'forgotModal')" data-i18n="m_forgot">የይለፍ ቃል ረስተዋል?</span>
+                </div>
+                <button type="submit" class="submit-btn" id="loginSubmitBtn" data-i18n="m_login">ይግቡ</button>
+                <div id="loginMsg" class="auth-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Register Modal -->
+    <div class="modal-overlay" id="registerModal" onclick="closeModal('registerModal')">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title" data-i18n="m_reg_title">አካውንት ይክፈቱ</div>
+                <i class="fa-solid fa-xmark close-btn" onclick="closeModal('registerModal')"></i>
+            </div>
+            <form id="signUpForm">
+                <div class="form-group">
+                    <label>ኢሜይል (Email)</label>
+                    <input type="email" id="signUpEmail" class="standard-input" placeholder="ኢሜይል ያስገቡ" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="lbl_pass">የይለፍ ቃል</label>
+                    <input type="password" id="signUpPassword" class="standard-input" placeholder="አዲስ ይለፍ ቃል" required>
+                </div>
+                <button type="submit" class="submit-btn" id="signUpSubmitBtn" data-i18n="m_register">ይመዝገቡ</button>
+                <div id="signUpMsg" class="auth-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Forgot Modal -->
+    <div class="modal-overlay" id="forgotModal" onclick="closeModal('forgotModal')">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <div class="modal-title" data-i18n="m_forgot_title">የይለፍ ቃል ለመቀየር</div>
+                <i class="fa-solid fa-xmark close-btn" onclick="closeModal('forgotModal')"></i>
+            </div>
+            <form onsubmit="handleForgot(event)">
+                <div class="form-group">
+                    <label>የተመዘገቡበት ኢሜይል</label>
+                    <input type="email" class="standard-input" placeholder="example@gmail.com" required>
+                </div>
+                <button type="submit" class="submit-btn" data-i18n="btn_send_code">የማረጋገጫ ኮድ ላክ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- UI Logic Script -->
+    <script>
+        let currentLang = 'am';
+        let uploadedImageBase64Array = [];
+
+        const i18nData = {
+            am: {
+                search_ph: "ምንድን ነው የሚፈልጉት?",
+                cat_residential: "የመኖሪያ ቤቶች",
+                cat_commercial: "የንግድ ቤቶች",
+                cat_guesthouse: "የእንግዳ ማረፊያ",
+                cat_land: "የቤት መስሪያ ቦታ",
+                cat_shares: "የቤት አክሲዮን",
+                cat_cars: "የመኪና ሽያጭ",
+                cat_furniture: "የቤት እቃዎች",
+                cat_services: "የቤት አገልግሎት",
+                cat_promote: "ምርትና አገልግሎትን ያስተዋውቁ",
+                res_modal_title: "የመኖሪያ ቤቶች",
+                res_sub_1: "ለሽያጭ የቀረበ ቤት",
+                res_sub_2: "ለኪራይ የቀረበ ቤት",
+                res_sub_3: "ለሽያጭ የቀረበ አፓርትመንት",
+                res_sub_4: "ለኪራይ የቀረበ አፓርትመንት",
+                res_sub_5: "ለሽያጭ የቀረበ ኮንዶሚኒየም",
+                res_sub_6: "ለኪራይ የቀረበ ኮንዶሚኒየም",
+                res_sub_7: "ለኪራይ የቀረበ ደርፎ",
+                sec_popular: "ታዋቂ ንብረቶች",
+                sec_recent: "የቅርብ ጊዜ ንብረቶች",
+                badge_promo: "ፕሮሞሽን",
+                badge_rent: "ለኪራይ",
+                badge_sale: "ለሽያጭ",
+                badge_service: "አገልግሎት",
+                time_now: "አሁን",
+                time_1h: "1 ሰአት በፊት",
+                time_2h: "2 ሰአት በፊት",
+                time_3h: "3 ሰአት በፊት",
+                time_4h: "4 ሰአት በፊት",
+                time_5h: "5 ሰአት በፊት",
+                bd_city: "ባሕር ዳር",
+                p1_cat: "የእንግዳ ማረፊያ",
+                p1_loc: "ባሕር ዳር, ቀበሌ_15",
+                p1_p1: "1 አልጋ ከመታጠቢያ ጋር ዋጋ: 1,500 ብር/ቀን",
+                p1_p2: "2 አልጋዎች ከመታጠቢያ ጋር ዋጋ: 2,000 ብር/ቀን",
+                p2_cat: "አልዋቅ ሆቴል",
+                p2_p1: "1 አልጋ ከመታጠቢያ ጋር ዋጋ: 1,400 ብር/ቀን",
+                p2_p2: "2 አልጋዎች ከመታጠቢያ ጋር ዋጋ: 3,833 ብር/ቀን",
+                p3_p1: "ዋጋ: 3,200,000 ብር",
+                p4_loc: "ባሕር ዳር, ቀበሌ_11",
+                p4_p1: "ፈጣን የልብስ ማጠብና የተኮስ አገልግሎት",
+                p4_title: "ታደሰ ዘመናዊ ላውንደሪ",
+                p5_loc: "ባሕር ዳር, ቀበሌ_04",
+                p5_title: "ዘመናዊ የቅንጦት ቪላ",
+                p6_p1: "ዋጋ: 65,000 ብር",
+                p7_loc: "ባሕር ዳር, አየርጤና ቀበሌ 11",
+                p7_p1: "ዋጋ: 85,000 ብር",
+                p8_loc: "ባሕር ዳር, ቀበሌ_11",
+                p8_p1: "ዋጋ: 45,000 ብር",
+                phone_lbl: "ስልክ",
+                call_btn: "ደውል",
+                details_title: "ዝርዝሩን ይመልከቱ",
+                back_btn: "ወደ ዋናው ገፅ ተመለስ",
+                nav_home: "መጀመሪያ ገጽ",
+                nav_contact: "ያግኙን",
+                lang_switch: "English",
+                m_acc_opt: "የአካውንት አማራጮች",
+                m_login: "ይግቡ",
+                m_register: "ይመዝገቡ",
+                m_reg_title: "አካውንት ይክፈቱ",
+                m_forgot: "የይለፍ ቃል ረስተዋል?",
+                m_forgot_title: "የይለፍ ቃል ለመቀየር",
+                lbl_phone: "የስልክ ቁጥር",
+                lbl_pass: "የይለፍ ቃል",
+                lbl_fullname: "ሙሉ ስም",
+                lbl_reg_phone: "የተመዘገቡበት የስልክ ቁጥር",
+                btn_send_code: "የማረጋገጫ ኮድ ላክ"
+            },
+            en: {
+                search_ph: "What are you looking for?",
+                cat_residential: "Residential",
+                cat_commercial: "Commercial",
+                cat_guesthouse: "Guesthouse",
+                cat_land: "Land & Plot",
+                cat_shares: "House Shares",
+                cat_cars: "Car Sales",
+                cat_furniture: "Furniture",
+                cat_services: "Home Services",
+                cat_promote: "Promote Products & Services",
+                res_modal_title: "Residential Properties",
+                res_sub_1: "House for Sale",
+                res_sub_2: "House for Rent",
+                res_sub_3: "Apartment for Sale",
+                res_sub_4: "Apartment for Rent",
+                res_sub_5: "Condominium for Sale",
+                res_sub_6: "Condominium for Rent",
+                res_sub_7: "Derfo for Rent",
+                sec_popular: "Popular Properties",
+                sec_recent: "Recent Properties",
+                badge_promo: "Promotion",
+                badge_rent: "For Rent",
+                badge_sale: "For Sale",
+                badge_service: "Service",
+                time_now: "Just now",
+                time_1h: "1 hr ago",
+                time_2h: "2 hrs ago",
+                time_3h: "3 hrs ago",
+                time_4h: "4 hrs ago",
+                time_5h: "5 hrs ago",
+                bd_city: "Bahir Dar",
+                p1_cat: "Guesthouse",
+                p1_loc: "Bahir Dar, Kebele 15",
+                p1_p1: "1 Bed with bath price: 1,500 ETB/day",
+                p1_p2: "2 Beds with bath price: 2,000 ETB/day",
+                p2_cat: "Alwak Hotel",
+                p2_p1: "1 Bed with bath price: 1,400 ETB/day",
+                p2_p2: "2 Beds with bath price: 3,833 ETB/day",
+                p3_p1: "Price: 3,200,000 ETB",
+                p4_loc: "Bahir Dar, Kebele 11",
+                p4_p1: "Fast laundry and ironing service",
+                p4_title: "Tadesse Modern Laundry",
+                p5_loc: "Bahir Dar, Kebele 04",
+                p5_title: "Modern Luxury Villa",
+                p6_p1: "Price: 65,000 ETB",
+                p7_loc: "Bahir Dar, Ayertena Kebele 11",
+                p7_p1: "Price: 85,000 ETB",
+                p8_loc: "Bahir Dar, Kebele 11",
+                p8_p1: "Price: 45,000 ETB",
+                phone_lbl: "Phone",
+                call_btn: "Call",
+                details_title: "View Details",
+                back_btn: "Back to Home",
+                nav_home: "Home",
+                nav_contact: "Contact Us",
+                lang_switch: "አማርኛ",
+                m_acc_opt: "Account Options",
+                m_login: "Login",
+                m_register: "Register",
+                m_reg_title: "Create Account",
+                m_forgot: "Forgot Password?",
+                m_forgot_title: "Reset Password",
+                lbl_phone: "Phone Number",
+                lbl_pass: "Password",
+                lbl_fullname: "Full Name",
+                lbl_reg_phone: "Registered Phone Number",
+                btn_send_code: "Send Verification Code"
+            }
+        };
+
+        const propertyDatabase = {
+            sofaSale: {
+                title: "ዘመናዊ የሳሎን L-Shape ሶፋ",
+                phone: "0948379114",
+                images: [
+                    "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600",
+                    "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=600",
+                    "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600"
+                ],
+                pills: {
+                    am: ["የሽያጭ ዋጋ: 45,000 ብር", "የንብረት ምደባ: የቤት እቃዎች (ሶፋ)", "ዓላማ: ሽያጭ", "ከተማ: ባሕር ዳር"],
+                    en: ["Selling Price: 45,000 ETB", "Category: Furniture (Sofa)", "Purpose: Sale", "City: Bahir Dar"]
+                },
+                details: {
+                    am: { "ንኡስ ምደባ": "የቤት እቃዎች / ሶፋ", "ዓላማ": "ሽያጭ", "ዓይነት": "L-Shape ዘመናዊ ሶፋ", "ከተማ": "ባሕር ዳር", "ቀበሌ": "ቀበሌ 11", "ሁኔታ": "አዲስ (Brand New)", "ቀለም": "አረንጓዴ / ግራጫ (Green/Gray)", "ተጨማሪ": "ትራሶች የተሟሉለት" },
+                    en: { "Sub Category": "Furniture / Sofa", "Purpose": "Sale", "Type": "L-Shape Modern Sofa", "City": "Bahir Dar", "Kebele": "Kebele 11", "Condition": "Brand New", "Color": "Green/Gray", "Extras": "Cushions Included" }
+                },
+                description: {
+                    am: "በጥራት የተሰራ፣ ለሳሎንዎ ውበት የሚሰጥ አዲስ L-shape ዘመናዊ ሶፋ በባሕር ዳር ቀበሌ 11 ይሸጣል።",
+                    en: "High-quality, modern L-shape sofa set for sale in Bahir Dar, Kebele 11."
+                }
+            },
+            guesthouse: {
+                title: "Luxury guesthouse",
+                phone: "0918123456",
+                images: [
+                    "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600",
+                    "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600"
+                ],
+                pills: {
+                    am: ["1 አልጋ ከመታጠቢያ ጋር ዋጋ: 1,500 ብር/ቀን", "2 አልጋዎች ከመታጠቢያ ጋር ዋጋ: 2,000 ብር/ቀን", "የንብረት ምደባ: እንግዳ ማረፊያ", "ዓላማ: ኪራይ", "ከተማ: ባሕር ዳር"],
+                    en: ["1 Bed with bath: 1,500 ETB/day", "2 Beds with bath: 2,000 ETB/day", "Property Type: Guesthouse", "Purpose: Rent", "City: Bahir Dar"]
+                },
+                details: {
+                    am: { "ንኡስ ምደባ": "ሎጅ / ማረፊያ", "ዓላማ": "ኪራይ", "አድራሻ": "ባሕር ዳር", "ከተማ": "ባሕር ዳር", "ቀበሌ": "ቀበሌ 15", "የለጣፈው": "ደላላ", "ልዩ ቦታ": "ቀበሌ 15 አቅራቢያ", "ታዋቂ ቦታ": "ባሕር ዳር ዩኒቨርሲቲ አቅራቢያ", "የለጣፈበት መንገድ": "በቀጥታ", "1 አልጋ ዋጋ": "1,500 ብር/ቀን", "2 አልጋዎች ዋጋ": "2,000 ብር/ቀን", "አገልግሎቶች": "ፓርኪንግ, ዋይፋይ, ቴሌቪዥን, ፍሪጅ" },
+                    en: { "Sub Category": "Lodge / Guesthouse", "Purpose": "Rent", "Address": "Bahir Dar", "City": "Bahir Dar", "Kebele": "Kebele 15", "Posted By": "Agent", "Specific Loc": "Near Kebele 15", "Landmark": "Near Bahir Dar University", "Post Type": "Direct", "1 Bed Price": "1,500 ETB/day", "2 Bed Price": "2,000 ETB/day", "Amenities": "Parking, Wi-Fi, TV, Fridge" }
+                },
+                description: {
+                    am: "በባሕር ዳር ከተማ ለቀናት ወይም ለረጅም ጊዜ የሚከራይ ደረጃውን የጠበቀ የቅንጦት የእንግዳ ማረፊያ።",
+                    en: "Standard luxury guesthouse for short-term or long-term rent in Bahir Dar city."
+                }
+            },
+            hotel: {
+                title: "Alwak Hotel & guesthouse",
+                phone: "0948379114",
+                images: [
+                    "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600",
+                    "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600",
+                    "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600"
+                ],
+                pills: {
+                    am: ["1 አልጋ ከመታጠቢያ ጋር ዋጋ: 1,400 ብር/ቀን", "2 አልጋዎች ከመታጠቢያ ጋር ዋጋ: 3,833 ብር/ቀን", "የንብረት ምደባ: እንግዳ ማረፊያ", "ዓላማ: ኪራይ", "ከተማ: ባሕር ዳር"],
+                    en: ["1 Bed with bath: 1,400 ETB/day", "2 Beds with bath: 3,833 ETB/day", "Property Type: Guesthouse", "Purpose: Rent", "City: Bahir Dar"]
+                },
+                details: {
+                    am: { "ንኡስ ምደባ": "-", "ዓላማ": "ኪራይ", "አድራሻ": "-", "ከተማ": "ባሕር ዳር", "ቀበሌ": "ቀበሌ 14", "የለጣፈው": "-", "ልዩ ቦታ": "Around medroc", "ታዋቂ ቦታ": "-", "የለጣፈበት መንገድ": "-", "1 አልጋ ዋጋ": "1,400 ብር/ቀን", "2 አልጋዎች ዋጋ": "3,833 ብር/ቀን", "አገልግሎቶች": "ፓርኪንግ, ዋይፋይ, ቴሌቪዥን" },
+                    en: { "Sub Category": "-", "Purpose": "Rent", "Address": "-", "City": "Bahir Dar", "Kebele": "Kebele 14", "Posted By": "-", "Specific Loc": "Around Medroc", "Landmark": "-", "Post Type": "-", "1 Bed Price": "1,400 ETB/day", "2 Bed Price": "3,833 ETB/day", "Amenities": "Parking, Wi-Fi, TV" }
+                },
+                description: {
+                    am: "አልዋቅ ሆቴል እና የእንግዳ ማረፊያ ለቀናት እና ለረጅም ጊዜ ቆይታ ምቹ ክፍሎችን ያቀርባል።",
+                    en: "Alwak Hotel and guesthouse offers comfortable rooms for short and long-term stays."
+                }
+            },
+            villaSale: {
+                title: "ዘመናዊ የቅንጦት ቪላ",
+                phone: "0911987654",
+                images: [
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600",
+                    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600"
+                ],
+                pills: {
+                    am: ["የሽያጭ ዋጋ: 18,500,000 ብር", "የቦታ ስፋት: 250 ካሬ ሜትር", "የንብረት ምደባ: የመኖሪያ ቤት (ቪላ)", "ዓላማ: ሽያጭ", "ከተማ: ባሕር ዳር"],
+                    en: ["Selling Price: 18,500,000 ETB", "Area Size: 250 Sqm", "Property Type: Residential (Villa)", "Purpose: Sale", "City: Bahir Dar"]
+                },
+                details: {
+                    am: { "ንኡስ ምደባ": "ጂ+1 ቪላ", "ዓላማ": "ሽያጭ", "አድራሻ": "ባሕር ዳር", "ከተማ": "ባሕር ዳር", "ቀበሌ": "ቀበሌ 04", "የለጣፈው": "ባለቤት", "ልዩ ቦታ": "ከዋናው መንገድ 100 ሜትር", "ታዋቂ ቦታ": "ዓባይ ወንዝ አቅራቢያ", "የለጣፈበት መንገድ": "ካርታ ያለው", "መኝታ ቤቶች": "4 መኝታ ቤቶች", "መታጠቢያ ቤቶች": "3 መታጠቢያ ቤቶች", "አገልግሎቶች": "የመኪና ማቆሚያ, የካርታ ሰነድ ያለው" },
+                    en: { "Sub Category": "G+1 Villa", "Purpose": "Sale", "Address": "Bahir Dar", "City": "Bahir Dar", "Kebele": "Kebele 04", "Posted By": "Owner", "Specific Loc": "100m from main road", "Landmark": "Near Abay River", "Title Deed": "Available (Map)", "Bedrooms": "4 Bedrooms", "Bathrooms": "3 Bathrooms", "Amenities": "Parking, Legal Map Document" }
+                },
+                description: {
+                    am: "በባሕር ዳር ከተማ የሚገኝ አዲስ የተገነባ ጂ+1 ዘመናዊ ቪላ ቤት። ሙሉ ህጋዊ የካርታ ሰነድ ያለው።",
+                    en: "Newly built G+1 modern villa for sale in Bahir Dar with full legal ownership documents."
+                }
+            },
+            carSale: {
+                title: "Toyota Suzuki Dzire (2022)",
+                phone: "0912345678",
+                images: [
+                    "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=600",
+                    "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=600"
+                ],
+                pills: {
+                    am: ["የሽያጭ ዋጋ: 3,200,000 ብር", "የምርት ዘመን: 2022", "የንብረት ምደባ: የመኪና ሽያጭ", "ዓላማ: ሽያጭ", "ከተማ: ባሕር ዳር"],
+                    en: ["Selling Price: 3,200,000 ETB", "Year: 2022", "Category: Car Sale", "Purpose: Sale", "City: Bahir Dar"]
+                },
+                details: {
+                    am: { "ንኡስ ምደባ": "አውቶሞቢል", "ዓላማ": "ሽያጭ", "የተመረተበት ዓመት": "2022", "ከተማ": "ባሕር ዳር", "የነዳጅ ዓይነት": "ቤንዚን", "የማርሽ ዓይነት": "ኦቶማቲክ", "የተጓዘው ርቀት": "15,000 ኪ.ሜ", "ቀለም": "ሰማያዊ", "ሰሌዳ": "ኮድ 2" },
+                    en: { "Sub Category": "Automobile", "Purpose": "Sale", "Year": "2022", "City": "Bahir Dar", "Fuel Type": "Benzine", "Transmission": "Automatic", "Mileage": "15,000 km", "Color": "Blue", "Plate Code": "Code 2" }
+                },
+                description: {
+                    am: "በባሕር ዳር የሚገኝ በጥሩ ሁኔታ ላይ ያለ፣ ምንም አይነት አደጋ ያላጋጠመው ፈጣን እና ቆጣቢ መኪና።",
+                    en: "In excellent condition, accident-free, fuel-efficient vehicle located in Bahir Dar."
+                }
+            },
+            tvSale: {
+                title: "Samsung 55\" Smart 4K TV",
+                phone: "0948379114",
+                images: [
+                    "https://images.unsplash.com/photo-1593784991095-a205069470b6?w=600",
+                    "https://images.unsplash.com/photo-1509281373149-e957c6296406?w=600"
+                ],
+                pills: {
+                    am: ["የሽያጭ ዋጋ: 65,000 ብር", "ስክሪን መጠን: 55 ኢንች", "የንብረት ምደባ: የቤት እቃዎች", "ዓላማ: ሽያጭ", "ከተማ: ባሕር ዳር"],
+                    en: ["Selling Price: 65,000 ETB", "Screen Size: 55 Inch", "Category: Electronics", "Purpose: Sale", "City: Bahir Dar"]
+                },
+                details: {
+                    am: { "ንኡስ ምደባ": "ኤሌክትሮኒክስ / ቴሌቪዥን", "ዓላማ": "ሽያጭ", "ብራንድ": "Samsung", "ከተማ": "ባሕር ዳር", "አድራሻ": "ባሕር ዳር", "ሁኔታ": "አዲስ (Boxed)", "ጥራት": "4K Ultra HD", "የኢንተርኔት ግንኙነት": "Wi-Fi / Smart TV" },
+                    en: { "Sub Category": "Electronics / TV", "Purpose": "Sale", "Brand": "Samsung", "City": "Bahir Dar", "Address": "Bahir Dar", "Condition": "Brand New (Boxed)", "Resolution": "4K Ultra HD", "Connectivity": "Wi-Fi / Smart TV" }
+                },
+                description: {
+                    am: "አዲስ በካርቶን ያለ Samsung Smart TV፣ የዩቲዩብ እና ኔትፍሊክስ አፕሊኬሽኖችን በቀጥታ የሚያስከፍት::",
+                    en: "Brand new Samsung Smart TV with pre-installed YouTube and Netflix applications."
+                }
+            },
+            laundryService: {
+                title: "ታደሰ ዘመናዊ ላውንደሪ",
+                phone: "0918427112",
+                images: [
+                    "https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=600",
+                    "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?w=600"
+                ],
+                pills: {
+                    am: ["አገልግሎት: የልብስ ማጠብና የተኮስ", "የንብረት ምደባ: የቤት አገልግሎት", "አድራሻ: ቀበሌ 11", "ከተማ: ባሕር ዳር"],
+                    en: ["Service: Washing and Ironing", "Category: Home Services", "Address: Kebele 11", "City: Bahir Dar"]
+                },
+                details: {
+                    am: { "ንኡስ ምደባ": "ላውንደሪ / የልብስ ማጠቢያ", "ዓላማ": "አገልግሎት መስጠት", "ከተማ": "ባሕር ዳር", "ቀበሌ": "ቀበሌ 11", "ልዩ ቦታ": "ከሰማዕታት ሐውልት አቅራቢያ", "የአገልግሎት ዓይነት": "እጥበት፣ ደረቅ እጥበት (Dry Cleaning)፣ ካውያ", "የማስረከቢያ ጊዜ": "በ24 ሰዓት ውስጥ" },
+                    en: { "Sub Category": "Laundry Service", "Purpose": "Service Provider", "City": "Bahir Dar", "Kebele": "Kebele 11", "Landmark": "Near Martyrs Monument", "Service Type": "Washing, Dry Cleaning, Ironing", "Turnaround Time": "Within 24 Hours" }
+                },
+                description: {
+                    am: "በተፎካካሪ ዋጋ የደረጃውን የጠበቀ የልብስ እጥበት፣ የተኮስ እና የደረቅ እጥበት (Dry Cleaning) አገልግሎት በባሕር ዳር ከተማ እንሰጣለን።",
+                    en: "We offer professional washing, ironing, and dry cleaning services at competitive prices in Bahir Dar."
+                }
+            },
+            fridgeSale: {
+                title: "Polystar Double Door Refrigerator",
+                phone: "0948379114",
+                images: [
+                    "https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=600"
+                ],
+                pills: {
+                    am: ["የሽያጭ ዋጋ: 85,000 ብር", "የንብረት ምደባ: የቤት እቃዎች (ፍሪጅ)", "ዓላማ: ሽያጭ", "ከተማ: ባሕር ዳር"],
+                    en: ["Selling Price: 85,000 ETB", "Category: Appliances (Refrigerator)", "Purpose: Sale", "City: Bahir Dar"]
+                },
+                details: {
+                    am: { "ንኡስ ምደባ": "የቤት እቃዎች / ፍሪጅ", "ዓላማ": "ሽያጭ", "ብራንድ": "Polystar", "ከተማ": "ባሕር ዳር", "ቀበሌ": "ቀበሌ 11 አየርጤና", "ሁኔታ": "አዲስ (New)", "የኃይል ቆጣቢነት": "Eco Energy Saving", "ቀለም": "Silver" },
+                    en: { "Sub Category": "Appliances / Refrigerator", "Purpose": "Sale", "Brand": "Polystar", "City": "Bahir Dar", "Kebele": "Kebele 11 Ayertena", "Condition": "New", "Energy Rating": "Eco Energy Saving", "Color": "Silver" }
+                },
+                description: {
+                    am: "በጣም አነስተኛ መብራት የሚጠቀም (Eco Energy Saving)፣ አቅሙ ከፍተኛ የሆነ ሁለት በሮች ያሉት ፖሊስታር (Polystar) ፍሪጅ በባሕር ዳር አየርጤና ቀበሌ 11 ይሸጣል።",
+                    en: "High-capacity Polystar double door eco energy-saving refrigerator for sale in Bahir Dar, Ayertena Kebele 11."
+                }
+            }
+        };
+
+        let currentPropertyKey = null;
+        let currentProperty = null;
+        let currentImgIndex = 0;
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'am') ? 'en' : 'am';
+            updateAppLanguage();
+        }
+
+        function updateAppLanguage() {
+            document.documentElement.lang = currentLang;
+
+            document.querySelectorAll('[data-i18n]').forEach(elem => {
+                const key = elem.getAttribute('data-i18n');
+                if (i18nData[currentLang][key]) {
+                    elem.innerText = i18nData[currentLang][key];
+                }
+            });
+
+            document.getElementById('searchInput').placeholder = i18nData[currentLang].search_ph;
+            document.getElementById('langLabel').innerText = i18nData[currentLang].lang_switch;
+
+            if (currentPropertyKey && !document.getElementById('detailsPage').classList.contains('hidden')) {
+                openDetails(currentPropertyKey);
+            }
+        }
+
+        function openDetails(key) {
+            currentPropertyKey = key;
+            currentProperty = propertyDatabase[key];
+            currentImgIndex = 0;
+
+            updateGallery();
+
+            const thumbBox = document.getElementById('thumbnailsBox');
+            thumbBox.innerHTML = '';
+            currentProperty.images.forEach((imgSrc, idx) => {
+                const img = document.createElement('img');
+                img.src = imgSrc;
+                img.className = `thumb ${idx === 0 ? 'active' : ''}`;
+                img.onclick = () => {
+                    currentImgIndex = idx;
+                    updateGallery();
+                };
+                thumbBox.appendChild(img);
+            });
+
+            const pillsBox = document.getElementById('pillsBox');
+            pillsBox.innerHTML = '';
+            const activePills = currentProperty.pills[currentLang] || currentProperty.pills['am'];
+            activePills.forEach(text => {
+                const pill = document.createElement('div');
+                pill.className = 'pill';
+                pill.innerText = text;
+                pillsBox.appendChild(pill);
+            });
+
+            document.getElementById('phoneNum').innerText = currentProperty.phone;
+            document.getElementById('callLink').href = `tel:${currentProperty.phone}`;
+
+            const detailsGrid = document.getElementById('detailsGrid');
+            detailsGrid.innerHTML = '';
+            const activeDetails = currentProperty.details[currentLang] || currentProperty.details['am'];
+            for (const [k, v] of Object.entries(activeDetails)) {
+                const item = document.createElement('div');
+                item.className = 'detail-item';
+                item.innerHTML = `<span class="detail-label">${k}:</span><span class="detail-value">${v}</span>`;
+                detailsGrid.appendChild(item);
+            }
+
+            const activeDesc = currentProperty.description[currentLang] || currentProperty.description['am'];
+            document.getElementById('descriptionBox').innerText = activeDesc;
+
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('detailsPage').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function updateGallery() {
+            document.getElementById('mainImage').src = currentProperty.images[currentImgIndex];
+            document.getElementById('imageCaption').innerText = `image ${currentImgIndex + 1}: additional info for ${currentProperty.title}`;
+            
+            const thumbs = document.querySelectorAll('.thumb');
+            thumbs.forEach((t, i) => {
+                if (i === currentImgIndex) t.classList.add('active');
+                else t.classList.remove('active');
+            });
+        }
+
+        function changeImage(dir) {
+            currentImgIndex += dir;
+            if (currentImgIndex < 0) currentImgIndex = currentProperty.images.length - 1;
+            if (currentImgIndex >= currentProperty.images.length) currentImgIndex = 0;
+            updateGallery();
+        }
+
+        function showHome() {
+            document.getElementById('detailsPage').classList.add('hidden');
+            document.getElementById('homePage').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function scrollCarousel(id, dist) {
+            document.getElementById(id).scrollBy({ left: dist, behavior: 'smooth' });
+        }
+
+        function filterCategories() {
+            const val = document.getElementById('searchInput').value.toLowerCase().trim();
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            if (val.length > 0) {
+                clearBtn.style.display = 'block';
+            } else {
+                clearBtn.style.display = 'none';
+            }
+
+            document.querySelectorAll('.category-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(val) ? 'flex' : 'none';
+            });
+
+            document.querySelectorAll('.property-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                const tags = card.getAttribute('data-tags') ? card.getAttribute('data-tags').toLowerCase() : '';
+                
+                if (text.includes(val) || tags.includes(val)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function searchQuery(queryText) {
+            const input = document.getElementById('searchInput');
+            input.value = queryText;
+            filterCategories();
+            showHome();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetSearch() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            filterCategories();
+        }
+
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function switchModal(f, t) { closeModal(f); openModal(t); }
+
+        function handleForgot(e) {
+            e.preventDefault();
+            alert("የማረጋገጫ ኮድ በኢሜይልዎ ተልኳል!");
+            closeModal('forgotModal');
+        }
+
+        function previewSelectedImages(event) {
+            const files = Array.from(event.target.files);
+            const previewGrid = document.getElementById('imagePreviewGrid');
+            previewGrid.innerHTML = '';
+            uploadedImageBase64Array = [];
+
+            if (files.length > 4) {
+                alert('እባክዎን ከ4 ፎቶ በላይ አይምረጡ!');
+                event.target.value = '';
+                return;
+            }
+
+            files.forEach((file) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImageBase64Array.push(e.target.result);
+                    
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'preview-thumb';
+                    previewGrid.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function handleAdPost(e) {
+            e.preventDefault();
+
+            if (uploadedImageBase64Array.length === 0) {
+                alert('እባክዎን ቢያንስ 1 ፎቶ ይጫኑ!');
+                return;
+            }
+
+            const title = document.getElementById('postTitle').value;
+            const category = document.getElementById('postCategory').value;
+            const type = document.getElementById('postType').value;
+            const price = document.getElementById('postPrice').value;
+            const location = document.getElementById('postLocation').value;
+            const phone = document.getElementById('postPhone').value;
+            const description = document.getElementById('postDescription').value;
+
+            const postKey = 'post_' + Date.now();
+            const mainImg = uploadedImageBase64Array[0];
+
+            propertyDatabase[postKey] = {
+                title: title,
+                phone: phone,
+                images: uploadedImageBase64Array,
+                pills: {
+                    am: [`ዋጋ: ${price} ብር`, `ምደባ: ${category}`, `ዓላማ: ${type}`, `ቦታ: ${location}`],
+                    en: [`Price: ${price} ETB`, `Category: ${category}`, `Purpose: ${type}`, `Location: ${location}`]
+                },
+                details: {
+                    am: { "ምደባ": category, "ዓላማ": type, "አድራሻ": location, "ስልክ": phone, "የለጣፈው": "ደንበኛ" },
+                    en: { "Category": category, "Purpose": type, "Address": location, "Phone": phone, "Posted By": "Customer" }
+                },
+                description: {
+                    am: description,
+                    en: description
+                }
+            };
+
+            const cardHTML = `
+                <div class="property-card" onclick="openDetails('${postKey}')" data-tags="${title} ${category} ${type} ${location}">
+                    <div class="card-image-wrapper">
+                        <img src="${mainImg}" alt="${title}">
+                        <span class="badge-promo">ፕሮሞሽን</span>
+                        <span class="badge-type ${type === 'ለሽያጭ' ? 'sale' : ''}">${type}</span>
+                        <div class="image-bottom-info">
+                            <span class="time-tag"><i class="fa-regular fa-clock"></i> አሁን</span>
+                            <span class="views-tag"><i class="fa-solid fa-eye"></i> 1</span>
+                        </div>
+                    </div>
+                    <div class="property-info">
+                        <div class="property-meta-tags">
+                            <span><i class="fa-solid fa-tag"></i> ${category}</span>
+                            <span class="location"><i class="fa-solid fa-location-dot"></i> ${location}</span>
+                        </div>
+                        <div class="property-price">ዋጋ: ${price} ብር</div>
+                        <div class="property-title">${title}</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('popularCarousel').insertAdjacentHTML('afterbegin', cardHTML);
+            document.getElementById('recentCarousel').insertAdjacentHTML('afterbegin', cardHTML);
+
+            closeModal('postAdModal');
+            alert('ምርት/አገልግሎትዎ በስኬት ተለጥፏል!');
+            
+            e.target.reset();
+            document.getElementById('imagePreviewGrid').innerHTML = '';
+            uploadedImageBase64Array = [];
+        }
+    </script>
+
+    <!-- FIREBASE AUTHENTICATION SCRIPT -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCFV2VeBt7TIOTUx4zE9a0SJQf4KEt9xiY",
+            authDomain: "my-app-3a9b4.firebaseapp.com",
+            projectId: "my-app-3a9b4",
+            storageBucket: "my-app-3a9b4.firebasestorage.app",
+            messagingSenderId: "911228876557",
+            appId: "1:911228876557:web:d2d9d1b26695533d01a244"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Firebase Sign Up
+        document.getElementById("signUpForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("signUpEmail").value;
+            const password = document.getElementById("signUpPassword").value;
+            const msg = document.getElementById("signUpMsg");
+
+            if (!email || !password) {
+                msg.style.color = "red";
+                msg.innerText = "እባክዎን ኢሜይል እና ፓስወርድ ያስገቡ!";
+                return;
+            }
+
+            msg.style.color = "#0d5ca7";
+            msg.innerText = "እየተመዘገበ ነው...";
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                try {
+                    await setDoc(doc(db, "users", user.uid), {
+                        email: email,
+                        createdAt: new Date().toLocaleDateString()
+                    });
+                } catch (err) {
+                    console.log("Firestore error bypassed:", err);
+                }
+
+                msg.style.color = "green";
+                msg.innerText = "በትክክል ተመዝግበዋል! አሁን ይግቡ።";
+                setTimeout(() => {
+                    closeModal("registerModal");
+                    openModal("loginModal");
+                }, 1500);
+
+            } catch (error) {
+                msg.style.color = "red";
+                msg.innerText = error.message;
+            }
+        });
+
+        // Firebase Login
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+            const msg = document.getElementById("loginMsg");
+
+            msg.style.color = "#0d5ca7";
+            msg.innerText = "እየገባ ነው...";
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                
+                // አድሚን ከሆነ
+                if (email === "biniamg183@gmail.com") {
+                    window.location.href = "admin.html";
+                } else {
+                    msg.style.color = "green";
+                    msg.innerText = "እንኳን ደህና መጡ!";
+                    setTimeout(() => {
+                        closeModal("loginModal");
+                    }, 1000);
+                }
+            } catch (error) {
+                msg.style.color = "red";
+                msg.innerText = error.message;
+            }
+        });
+    </script>
+</body>
+</html>
